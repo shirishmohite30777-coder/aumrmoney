@@ -30,3 +30,5 @@ Do not put credentials in source files or chat. Until these secrets are configur
 **Calendar safety:** the current workflow contains the reviewed 2026 equity holiday list and fails closed for 2027 until the new official NSE/BSE calendars are checked. Special sessions such as Muhurat Trading are not auto-enabled. GitHub scheduled workflows can start late or be skipped and are not guaranteed real-time infrastructure.
 
 **Alert logic:** one alert per symbol per trading day; 15-minute close crosses above EMA20, EMA20 > EMA50, RSI14 between 50 and 70, and volume at least 1.2x the prior 20-bar average. The email labels every item as a research watch condition, not advice. No risk sizing, stop-loss, or execution is automated.
+
+The BSE Index Services site also publishes a SENSEX constituents page (`https://www.bseindices.com/constituents/code/16`). This is recorded as an official reference source; the current price scan still covers the NSE Nifty 50 and Nifty Next 50 universe only. BSE-specific constituent scanning and licensed BSE price-feed integration are separate pending work.

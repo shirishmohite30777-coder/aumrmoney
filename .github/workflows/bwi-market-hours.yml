@@ -1,13 +1,6 @@
 name: Bharat Wealth market-hours email monitor
 
 on:
-  push:
-    paths:
-      - "bharat-wealth-intelligence/market_monitor.py"
-      - "bharat-wealth-intelligence/test_market_monitor.py"
-      - "bharat-wealth-intelligence/stock_universe.py"
-      - "bharat-wealth-intelligence/requirements.txt"
-      - ".github/workflows/bwi-market-hours.yml"
   workflow_dispatch:
 
 permissions:

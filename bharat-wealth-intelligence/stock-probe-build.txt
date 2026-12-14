@@ -1,0 +1,1 @@
+Constituent scanner execution build: includes explicit main() entry point. See stock_probe.py.

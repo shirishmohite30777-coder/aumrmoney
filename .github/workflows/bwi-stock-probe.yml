@@ -1,0 +1,31 @@
+name: Bharat Wealth constituent-data probe
+
+on:
+  push:
+    paths:
+      - "bharat-wealth-intelligence/stock_universe.py"
+      - "bharat-wealth-intelligence/stock_probe.py"
+      - ".github/workflows/bwi-stock-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stock-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r bharat-wealth-intelligence/requirements.txt
+      - name: Scan current Nifty 50 and Nifty Next 50 constituents
+        working-directory: bharat-wealth-intelligence
+        run: python stock_probe.py

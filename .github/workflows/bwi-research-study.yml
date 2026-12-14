@@ -1,0 +1,32 @@
+name: Bharat Wealth historical research study
+
+on:
+  push:
+    paths:
+      - "bharat-wealth-intelligence/research_study.py"
+      - "bharat-wealth-intelligence/stock_universe.py"
+      - "bharat-wealth-intelligence/requirements.txt"
+      - ".github/workflows/bwi-research-study.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  historical-study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r bharat-wealth-intelligence/requirements.txt
+      - name: Run historical research study
+        working-directory: bharat-wealth-intelligence
+        run: python research_study.py

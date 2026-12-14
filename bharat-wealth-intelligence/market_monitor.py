@@ -188,6 +188,8 @@ def main() -> None:
         "stale": stale,
         "errors_or_missing": errors,
         "watch_alerts": len(alerts),
+        "email_configured": all([os.getenv("BWI_GMAIL_ADDRESS"), os.getenv("BWI_GMAIL_APP_PASSWORD"), os.getenv("BWI_ALERT_TO")]),
+        "email_delivery": "READY" if all([os.getenv("BWI_GMAIL_ADDRESS"), os.getenv("BWI_GMAIL_APP_PASSWORD"), os.getenv("BWI_ALERT_TO")]) else "NOT_CONFIGURED",
         "watch_rule": "15m close crosses above EMA20; EMA20 > EMA50; RSI14 50-70; volume >= 1.2x prior 20-bar average",
         "classification": "RESEARCH WATCH CONDITION ONLY - NOT BUY/SELL ADVICE",
         "official_exchange_sources": EXCHANGE_SOURCES,

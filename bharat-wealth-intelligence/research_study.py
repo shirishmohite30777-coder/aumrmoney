@@ -72,7 +72,7 @@ def indicators(frame: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     started = datetime.now(timezone.utc)
-    records, counts = load_universe()
+    records, counts, universe_metadata = load_universe()
     symbol_results = []
     all_returns = []
     total_bars = 0
@@ -131,7 +131,7 @@ def main() -> None:
     summary = {
         "purpose": "HISTORICAL_RESEARCH_ONLY_NOT_A_TRADING_SIGNAL",
         "data_source": "Yahoo Finance via unofficial yfinance interface",
-        "universe_source": "NSE published constituent CSVs",
+        "universe_source": universe_metadata,
         "period": HISTORY_PERIOD,
         "interval": INTERVAL,
         "rule": "15m close crosses above EMA20; EMA20 > EMA50; RSI14 50-70; current volume >= 1.2x prior 20-bar average",
@@ -141,6 +141,7 @@ def main() -> None:
         "started_at_utc": started.isoformat(),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "constituent_counts": counts,
+        "universe_metadata": universe_metadata,
         "symbols_requested": len(records),
         "symbols_with_usable_history": sum(r["status"] == "OK" for r in symbol_results),
         "total_15m_bars": total_bars,

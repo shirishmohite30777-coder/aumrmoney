@@ -1,6 +1,13 @@
 name: Bharat Wealth market-hours email monitor
 
 on:
+  push:
+    paths:
+      - "bharat-wealth-intelligence/market_monitor.py"
+      - "bharat-wealth-intelligence/test_market_monitor.py"
+      - "bharat-wealth-intelligence/stock_universe.py"
+      - "bharat-wealth-intelligence/requirements.txt"
+      - ".github/workflows/bwi-market-hours.yml"
   schedule:
     # India Standard Time (UTC+5:30): 09:15, then every 15 minutes, through 15:30.
     - cron: "45 3 * * 1-5"

@@ -25,7 +25,7 @@ jobs:
       - name: Restore alert de-duplication state
         uses: actions/cache@v4
         with:
-          path: .bwi_state
+          path: bharat-wealth-intelligence/.bwi_state
           key: bwi-alert-state-${{ github.run_id }}
           restore-keys: |
             bwi-alert-state-

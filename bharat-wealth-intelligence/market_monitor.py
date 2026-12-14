@@ -174,7 +174,6 @@ def main() -> None:
             # One email per symbol per trading day; no repetitive 15-minute spam.
             if state.get(key) != today:
                 alerts.append(row)
-                state[key] = today
     fresh = sum(r["status"]=="FRESH" for r in rows)
     stale = sum(r["status"]=="STALE" for r in rows)
     errors = sum(r["status"] in {"BATCH_ERROR","NO_DATA"} for r in rows)

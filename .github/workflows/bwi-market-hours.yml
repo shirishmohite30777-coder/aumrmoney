@@ -75,9 +75,11 @@ jobs:
               "this message to Gmail for delivery. It is not a market alert.\n"
           )
 
-          with smtplib.SMTP_SSL(
-              "smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30
-          ) as smtp:
+          # Gmail submission via STARTTLS on port 587.
+          with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+              smtp.ehlo()
+              smtp.starttls(context=ssl.create_default_context())
+              smtp.ehlo()
               smtp.login(sender, password)
               smtp.send_message(message)
 

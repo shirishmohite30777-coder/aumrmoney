@@ -215,6 +215,9 @@ def main() -> None:
         lines += ["","Exchange checks:",EXCHANGE_SOURCES["NSE_market_data"],EXCHANGE_SOURCES["BSE_website"]]
         sent=send_email(f"BWI research watch alert: {len(alerts)} stock(s)", "\n".join(lines))
         print("EMAIL_SENT" if sent else "EMAIL_PENDING_CONFIGURATION")
+        if sent:
+            for row in alerts:
+                state[row["symbol"]] = today
     write_state(state)
 
 

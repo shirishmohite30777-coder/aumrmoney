@@ -29,7 +29,7 @@ def extract_close(frame: pd.DataFrame, ticker: str) -> pd.Series:
 
 def main() -> None:
     started = datetime.now(timezone.utc)
-    records, counts = load_universe()
+    records, counts, universe_metadata = load_universe()
     results = []
     for offset in range(0, len(records), BATCH_SIZE):
         batch = records[offset:offset + BATCH_SIZE]
@@ -71,6 +71,7 @@ def main() -> None:
         "started_at_utc": started.isoformat(),
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "constituent_counts": counts,
+        "universe_metadata": universe_metadata,
         "expected_total": 100,
         "scanned_total": len(results),
         "fresh_total": fresh_count,

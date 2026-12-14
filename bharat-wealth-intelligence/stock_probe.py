@@ -83,3 +83,7 @@ def main() -> None:
         raise SystemExit("Constituent scan incomplete")
     if fresh_count == 0:
         raise SystemExit("No fresh constituent prices; do not proceed to signals")
+
+
+if __name__ == "__main__":
+    main()

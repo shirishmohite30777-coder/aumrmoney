@@ -37,6 +37,7 @@ EXCHANGE_SOURCES = {
     "NSE_market_data": "https://www.nseindia.com/market-data",
     "NSE_data_policy": "https://www.nseindia.com/static/market-data/nse-data-policy",
     "BSE_market_data": "https://marketdata.bseindia.com/",
+    "BSE_SENSEX_constituents": "https://www.bseindices.com/constituents/code/16",
     "BSE_website": "https://www.bseindia.com/",
 }
 

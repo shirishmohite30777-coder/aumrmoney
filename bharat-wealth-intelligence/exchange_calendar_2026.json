@@ -1,0 +1,12 @@
+{
+  "year": 2026,
+  "source": "NSE official 2026 equity holiday list; cross-check against BSE notice 20251212-8",
+  "nse_source_url": "https://www.nseindia.com/resources/exchange-communication-holidays",
+  "bse_source_url": "https://www.bseindia.com/",
+  "holidays": [
+    "2026-01-15","2026-01-26","2026-03-03","2026-03-26","2026-03-31",
+    "2026-04-03","2026-04-14","2026-05-01","2026-05-28","2026-06-26",
+    "2026-09-14","2026-10-02","2026-10-20","2026-11-10","2026-11-24","2026-12-25"
+  ],
+  "note": "The monitor fails closed outside 2026 until the next official annual holiday calendar is reviewed. Special sessions such as Muhurat Trading are not automatically enabled."
+}

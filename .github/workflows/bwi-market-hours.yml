@@ -37,6 +37,9 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r bharat-wealth-intelligence/requirements.txt
+      - name: Run monitor safety tests
+        working-directory: bharat-wealth-intelligence
+        run: python -m unittest -v test_market_monitor.py
       - name: Run market-hours monitor and send configured alerts
         working-directory: bharat-wealth-intelligence
         env:

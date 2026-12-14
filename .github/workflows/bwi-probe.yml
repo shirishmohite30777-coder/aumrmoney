@@ -21,6 +21,13 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+      - name: Restore alert de-duplication state
+        uses: actions/cache@v4
+        with:
+          path: bharat-wealth-intelligence/.bwi_state
+          key: bwi-alert-state-${{ github.run_id }}
+          restore-keys: |
+            bwi-alert-state-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

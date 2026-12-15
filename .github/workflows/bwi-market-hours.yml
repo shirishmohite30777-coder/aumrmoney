@@ -55,35 +55,20 @@ jobs:
           BWI_GMAIL_APP_PASSWORD: ${{ secrets.BWI_GMAIL_APP_PASSWORD }}
           BWI_ALERT_TO: ${{ secrets.BWI_ALERT_TO }}
         run: |
+          cd bharat-wealth-intelligence
           python - <<'PY'
-          import os
-          import smtplib
-          import ssl
-          from email.message import EmailMessage
+          from market_monitor import send_email
 
-          sender = os.getenv("BWI_GMAIL_ADDRESS")
-          password = os.getenv("BWI_GMAIL_APP_PASSWORD")
-          recipient = os.getenv("BWI_ALERT_TO")
-          if not all((sender, password, recipient)):
-              raise SystemExit("SMTP test failed: one or more required GitHub secrets are missing.")
-
-          message = EmailMessage()
-          message["From"] = sender
-          message["To"] = recipient
-          message["Subject"] = "BWI SMTP TEST — GitHub Actions"
-          message.set_content(
-              "This is a one-time test message from Bharat Wealth Intelligence.\n\n"
-              "It confirms that GitHub Actions authenticated to Gmail SMTP and handed "
-              "this message to Gmail for delivery. It is not a market alert.\n"
+          sent = send_email(
+              "BWI SMTP TEST — GitHub Actions",
+              "This one-time test confirms GitHub Actions authenticated to Gmail SMTP "
+              "and handed a message to Gmail for delivery. It is not a market alert."
           )
-
-          # Gmail submission via STARTTLS on port 587.
-          with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=30) as smtp:
-              smtp.login(sender, password)
-              smtp.send_message(message)
-
+          if not sent:
+              raise SystemExit("BWI SMTP test not sent: required secrets are missing.")
           print("BWI_SMTP_TEST_EMAIL_SENT")
           PY
+
       - name: Run market-hours monitor and send configured alerts
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.send_test_email == true) }}
         working-directory: bharat-wealth-intelligence

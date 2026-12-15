@@ -13,6 +13,7 @@ on:
     - cron: "45 3 * * 1-5"
     - cron: "*/15 4-9 * * 1-5"
     - cron: "0 10 * * 1-5"
+    - cron: "40 10 * * 1-5"
 
 permissions:
   contents: read
@@ -93,3 +94,12 @@ jobs:
           BWI_GMAIL_APP_PASSWORD: ${{ secrets.BWI_GMAIL_APP_PASSWORD }}
           BWI_ALERT_TO: ${{ secrets.BWI_ALERT_TO }}
         run: python market_monitor.py
+
+      - name: Send daily market-close research report
+        if: ${{ github.event_name == 'schedule' && github.event.schedule == '40 10 * * 1-5' }}
+        working-directory: bharat-wealth-intelligence
+        env:
+          BWI_GMAIL_ADDRESS: ${{ secrets.BWI_GMAIL_ADDRESS }}
+          BWI_GMAIL_APP_PASSWORD: ${{ secrets.BWI_GMAIL_APP_PASSWORD }}
+          BWI_ALERT_TO: ${{ secrets.BWI_ALERT_TO }}
+        run: python daily_close_report.py

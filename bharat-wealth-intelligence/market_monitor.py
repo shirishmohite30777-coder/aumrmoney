@@ -68,7 +68,7 @@ def get_frame(data: pd.DataFrame, ticker: str) -> pd.DataFrame:
     return data
 
 
-def evaluate(frame: pd.DataFrame) -> dict:
+def evaluate(frame: pd.DataFrame, *, max_bar_age_minutes: int = MAX_BAR_AGE_MINUTES, use_latest_bar: bool = False) -> dict:
     needed = {"Close", "High", "Low", "Volume"}
     if frame.empty or not needed.issubset(frame.columns):
         return {"status": "NO_DATA"}
@@ -85,14 +85,14 @@ def evaluate(frame: pd.DataFrame) -> dict:
     vol_avg = x["Volume"].rolling(20).mean().shift(1)
     vol_ratio = x["Volume"] / vol_avg.replace(0, float("nan"))
     # Use the last completed 15-minute candle, not the still-forming candle.
-    idx = -2
+    idx = -1 if use_latest_bar else -2
     if len(x) < 62:
         return {"status": "INSUFFICIENT_HISTORY"}
     stamp = x.index[idx].to_pydatetime()
     if stamp.tzinfo is None:
         stamp = stamp.replace(tzinfo=IST)
     age = (datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)).total_seconds()/60
-    if age < -2 or age > MAX_BAR_AGE_MINUTES:
+    if age < -2 or age > max_bar_age_minutes:
         return {"status": "STALE", "bar_time_ist": stamp.astimezone(IST).isoformat(), "age_minutes": round(age,1)}
     crossed = close.iloc[idx] > ema20.iloc[idx] and close.iloc[idx-1] <= ema20.iloc[idx-1]
     conditions = {

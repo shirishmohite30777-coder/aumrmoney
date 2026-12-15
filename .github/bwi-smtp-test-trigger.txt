@@ -1,1 +1,0 @@
-Temporary marker to trigger one SMTP verification. Remove after the run.

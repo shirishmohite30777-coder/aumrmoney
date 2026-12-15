@@ -138,10 +138,28 @@ def send_email(subject: str, body: str) -> bool:
     msg["Subject"] = subject
     msg.set_content(body)
     context = ssl.create_default_context()
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context, timeout=30) as smtp:
-        smtp.login(sender, password)
-        smtp.send_message(msg)
-    return True
+    failures = []
+    # Try Gmail's implicit-TLS submission first, then STARTTLS as a fallback.
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=context, timeout=30) as smtp:
+            smtp.login(sender, password)
+            smtp.send_message(msg)
+        print("EMAIL_TRANSPORT: SMTP_SSL_465")
+        return True
+    except (OSError, smtplib.SMTPException) as exc:
+        failures.append(f"SMTP_SSL_465: {type(exc).__name__}: {str(exc)[:180]}")
+    try:
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+            smtp.ehlo()
+            smtp.starttls(context=context)
+            smtp.ehlo()
+            smtp.login(sender, password)
+            smtp.send_message(msg)
+        print("EMAIL_TRANSPORT: STARTTLS_587")
+        return True
+    except (OSError, smtplib.SMTPException) as exc:
+        failures.append(f"STARTTLS_587: {type(exc).__name__}: {str(exc)[:180]}")
+    raise RuntimeError("Gmail email submission failed using both supported transports: " + " | ".join(failures))
 
 
 def main() -> None:

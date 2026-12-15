@@ -8,6 +8,9 @@ on:
         required: false
         type: boolean
         default: false
+  push:
+    branches: [aumrmoney]
+    paths: [.github/bwi-smtp-test-trigger.txt]
   schedule:
     # GitHub cron uses UTC. These times cover 09:15–15:30 IST, Monday–Friday.
     - cron: "45 3 * * 1-5"
@@ -48,7 +51,7 @@ jobs:
         working-directory: bharat-wealth-intelligence
         run: python -m unittest -v test_market_monitor.py
       - name: Send one SMTP test email (test mode only)
-        if: ${{ inputs.send_test_email == true }}
+        if: ${{ inputs.send_test_email == true || (github.event_name == 'push' && github.event.head_commit.message == 'TEMP BWI SMTP TEST') }}
         env:
           BWI_GMAIL_ADDRESS: ${{ secrets.BWI_GMAIL_ADDRESS }}
           BWI_GMAIL_APP_PASSWORD: ${{ secrets.BWI_GMAIL_APP_PASSWORD }}
@@ -87,7 +90,7 @@ jobs:
           print("BWI_SMTP_TEST_EMAIL_SENT")
           PY
       - name: Run market-hours monitor and send configured alerts
-        if: ${{ inputs.send_test_email != true }}
+        if: ${{ inputs.send_test_email != true && github.event_name != 'push' }}
         working-directory: bharat-wealth-intelligence
         env:
           BWI_GMAIL_ADDRESS: ${{ secrets.BWI_GMAIL_ADDRESS }}
